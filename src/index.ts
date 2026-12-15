@@ -2,8 +2,10 @@ import { Elysia } from "elysia";
 import { openapi } from "@elysia/openapi"
 import { makeHealthRoutes } from "./modules/health/wire/health.routes";
 import { HealthDB } from "./modules/health/wire/health.db";
+import { makeDb } from "./db";
 
-const healthDb = new HealthDB()
+const db = makeDb(process.env.DATABASE_URL)
+const healthDb = new HealthDB(db)
 
 const app = new Elysia()
   .use(openapi())

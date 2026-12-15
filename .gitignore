@@ -40,3 +40,8 @@ yarn-error.log*
 **/*.log
 package-lock.json
 **/*.bun
+.env
+
+# drizzle-kit pull artifacts (database-first: the DB is the source of truth)
+src/db/meta/
+src/db/*.sql

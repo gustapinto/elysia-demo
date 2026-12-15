@@ -3,15 +3,20 @@
   "version": "1.0.50",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "bun run --watch src/index.ts"
+    "dev": "bun run --watch src/index.ts",
+    "db:up": "docker compose up -d postgres",
+    "db:pull": "drizzle-kit pull"
   },
   "dependencies": {
     "@elysia/openapi": "^1.4.17",
+    "drizzle-orm": "^0.45.4",
     "elysia": "latest",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "bun-types": "^1.4.5"
+    "bun-types": "^1.4.5",
+    "drizzle-kit": "^0.31.11",
+    "postgres": "^4.3.0"
   },
   "module": "src/index.js"
 }

@@ -2,9 +2,11 @@ import { buildHealth } from "./health.logic"
 import { Health } from "./health.models"
 
 interface IHealthRepository { // Consumer side interface
-  ping: () => boolean
+  ping: () => Promise<boolean>
 }
 
-export const checkHealth = (repo: IHealthRepository): Health => {
-  return buildHealth(true, repo.ping())
+export const checkHealth = async (healthRepository: IHealthRepository): Promise<Health> => {
+  const isDbHealthy = await healthRepository.ping()
+
+  return buildHealth(true, isDbHealthy)
 }
