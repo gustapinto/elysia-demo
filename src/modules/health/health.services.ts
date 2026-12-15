@@ -1,7 +1,7 @@
 import { buildHealth } from "./health.logic"
 import { Health } from "./health.models"
 
-interface IHealthRepository { // Consumer side interface
+export interface IHealthRepository { // Consumer side interface
   ping: () => Promise<boolean>
 }
 

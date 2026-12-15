@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { buildHealth, buildStatus } from "../../../src/modules/health/health.logic";
+import { buildHealth, buildStatus } from "../../../../src/modules/health/health.logic";
 
 describe("health logic layer tests", () => {
   test("buildStatus must return yes when truthy", () => {
