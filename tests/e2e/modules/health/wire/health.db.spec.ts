@@ -1,10 +1,7 @@
-import { beforeAll, describe, expect, test } from "bun:test"
+import { describe, expect, test } from "bun:test"
 import { makeDb } from "../../../../../src/db"
 import { HealthDB } from "../../../../../src/modules/health/wire/health.db"
-import { setupTestDb } from "../../../support/test-db"
-
-let db: Awaited<ReturnType<typeof setupTestDb>>
-beforeAll(async () => { db = await setupTestDb() })
+import { db } from "../../../support/test-db"
 
 describe("HealthDB contract (real Postgres)", () => {
   test("ping is true when the database is reachable", async () => {

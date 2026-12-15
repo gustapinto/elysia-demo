@@ -1,12 +1,9 @@
-import { beforeAll, describe, expect, test } from "bun:test"
+import { describe, expect, test } from "bun:test"
 import { Elysia } from "elysia"
 import { makeDb } from "../../../../../src/db"
 import { HealthDB } from "../../../../../src/modules/health/wire/health.db"
 import { makeHealthRoutes } from "../../../../../src/modules/health/wire/health.routes"
-import { setupTestDb } from "../../../support/test-db"
-
-let db: Awaited<ReturnType<typeof setupTestDb>>
-beforeAll(async () => { db = await setupTestDb() })
+import { db } from "../../../support/test-db"
 
 const getHealth = (database: ReturnType<typeof makeDb>) =>
   new Elysia().use(makeHealthRoutes(new HealthDB(database)))

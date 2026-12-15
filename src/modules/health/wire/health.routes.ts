@@ -1,10 +1,9 @@
 import { Elysia } from "elysia"
 import { healthSchema } from "../health.models"
-import { checkHealth } from "../health.services"
-import { HealthDB } from "./health.db"
+import { checkHealth, IHealthRepository } from "../health.services"
 
-export const makeHealthRoutes = (healthDb: HealthDB) => new Elysia({ prefix: "/health" })
-  .get("/", async () => checkHealth(healthDb), {
+export const makeHealthRoutes = (repo: IHealthRepository) => new Elysia({ prefix: "/health" })
+  .get("/", async () => checkHealth(repo), {
     response: {
       200: healthSchema,
     },

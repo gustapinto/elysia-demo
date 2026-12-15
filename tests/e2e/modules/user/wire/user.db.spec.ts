@@ -1,20 +1,14 @@
-import { beforeAll, beforeEach, describe, expect, test } from "bun:test"
+import { beforeEach, describe, expect, test } from "bun:test"
 import { sql } from "drizzle-orm"
 import { UserDB } from "../../../../../src/modules/user/wire/user.db"
-import { setupTestDb } from "../../../support/test-db"
+import { db } from "../../../support/test-db"
 
 // IUserRepository contract against the real Postgres implementation: same observable
 // behaviour as the in-memory FakeUserRepo used by the unit tests.
-let db: Awaited<ReturnType<typeof setupTestDb>>
-let repo: UserDB
+const repo = new UserDB(db)
 
 const ada = { name: "Ada", email: "ada@example.com" }
 const grace = { name: "Grace", email: "grace@example.com" }
-
-beforeAll(async () => {
-  db = await setupTestDb()
-  repo = new UserDB(db)
-})
 
 beforeEach(async () => {
   await db.execute(sql`truncate users restart identity`)

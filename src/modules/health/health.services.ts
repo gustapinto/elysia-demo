@@ -5,8 +5,8 @@ export interface IHealthRepository { // Consumer side interface
   ping: () => Promise<boolean>
 }
 
-export const checkHealth = async (healthRepository: IHealthRepository): Promise<Health> => {
-  const isDbHealthy = await healthRepository.ping()
+export const checkHealth = async (repo: IHealthRepository): Promise<Health> => {
+  const isDbHealthy = await repo.ping()
 
   return buildHealth(true, isDbHealthy)
 }

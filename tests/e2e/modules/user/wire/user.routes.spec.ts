@@ -1,24 +1,18 @@
-import { beforeAll, beforeEach, describe, expect, test } from "bun:test"
+import { beforeEach, describe, expect, test } from "bun:test"
 import { Elysia } from "elysia"
 import { sql } from "drizzle-orm"
 import { makeUserRoutes } from "../../../../../src/modules/user/wire/user.routes"
 import { UserDB } from "../../../../../src/modules/user/wire/user.db"
 import { makeCaller, type Handler } from "../../../support/http"
-import { setupTestDb } from "../../../support/test-db"
+import { db } from "../../../support/test-db"
 
 // wire/ is the e2e layer: real HTTP routes on top of the real Postgres repository.
 // Core behaviour is already covered by the unit tests (services + models).
-let app: Handler
-let db: Awaited<ReturnType<typeof setupTestDb>>
+const app: Handler = new Elysia().use(makeUserRoutes(new UserDB(db)))
 const call = makeCaller(() => app)
 
 const ada = { name: "Ada", email: "ada@example.com" }
 const grace = { name: "Grace", email: "grace@example.com" }
-
-beforeAll(async () => {
-  db = await setupTestDb()
-  app = new Elysia().use(makeUserRoutes(new UserDB(db)))
-})
 
 beforeEach(async () => {
   await db.execute(sql`truncate users restart identity`)
